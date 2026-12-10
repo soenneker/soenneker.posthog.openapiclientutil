@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.PostHog.HttpClients" Version="11.0.195" />
+        <PackageReference Include="Soenneker.PostHog.HttpClients" Version="11.0.196" />
         <PackageReference Include="Soenneker.PostHog.OpenApiClient" Version="11.0.118" />
     </ItemGroup>
 </Project>
