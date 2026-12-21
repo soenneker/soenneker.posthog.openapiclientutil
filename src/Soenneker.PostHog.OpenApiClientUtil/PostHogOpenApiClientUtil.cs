@@ -14,6 +14,7 @@ namespace Soenneker.PostHog.OpenApiClientUtil;
 /// <inheritdoc cref="IPostHogOpenApiClientUtil" />
 public sealed class PostHogOpenApiClientUtil : IPostHogOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<PostHogOpenApiClient> _client;
 
     public PostHogOpenApiClientUtil(IPostHogOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class PostHogOpenApiClientUtil : IPostHogOpenApiClientUtil
             var clientProvider = (IPostHogOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient)
             {
                 BaseUrl = httpClient.BaseAddress!.ToString().TrimEnd('/')
             };
